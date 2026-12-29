@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,263
+¿Cómo integras auditoría forense sin ensuciar tu lógica de negocio?
+
+2
+00:00:06,483 --> 00:00:11,913
+Tras ver record_forensic_entry en Ep. 19, hoy recorremos el ejemplo oficial.
+
+3
+00:00:12,133 --> 00:00:18,075
+examples/18_ghost_table_audit demuestra el patrón listo para producción.
+
+4
+00:00:18,295 --> 00:00:23,811
+pip install wredis  |  Ep. 21/40: Jerarquía de excepciones sin fallos silenciosos

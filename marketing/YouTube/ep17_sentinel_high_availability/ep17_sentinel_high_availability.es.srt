@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,359
+¿Tu aplicación Python cae entera cuando se reinicia el nodo primario de Redis?
+
+2
+00:00:06,579 --> 00:00:13,395
+Arranca la tercera temporada con la arquitectura de alta disponibilidad en WRedis.
+
+3
+00:00:13,615 --> 00:00:21,179
+SentinelRedisManager en wredis.ha conecta contra Redis Sentinel con failover.
+
+4
+00:00:21,399 --> 00:00:27,011
+pip install wredis  |  Ep. 18/40: Escala horizontal con ClusterRedisManager

@@ -215,7 +215,7 @@ def render_video_with_audio(ep: dict, audio_wav: Path, timings: list[tuple[float
     f_code = load_font(int(23 * scale), mono=True)
     f_cap = load_font(int(27 * scale))
 
-    total_dur = timings[-1][1]
+    total_dur = timings[-1][1] + 0.45
     total_frames = int(np.ceil(total_dur * FPS))
     pad = int(width * 0.06)
     code_str = "\n".join(ep["code"])

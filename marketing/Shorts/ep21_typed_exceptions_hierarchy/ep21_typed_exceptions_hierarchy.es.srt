@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,004
+¿Tu cliente de caché oculta errores de red devolviendo None?
+
+2
+00:00:05,224 --> 00:00:11,582
+Tras auditoría forense (Ep. 20), hoy vemos manejo explícito de errores.
+
+3
+00:00:11,802 --> 00:00:19,920
+WRedis define excepciones dedicadas como CacheError y suite sync/exceptions.
+
+4
+00:00:20,140 --> 00:00:25,421
+pip install wredis  |  Ep. 22/40: Reintentos y backoff ante fallos transitorios

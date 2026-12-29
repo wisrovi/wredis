@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,999
+¿Mandar un TTL negativo o score inválido falla tarde en el servidor?
+
+2
+00:00:07,219 --> 00:00:14,505
+Tras reintentos en Ep. 22, hoy validamos parámetros en el cliente.
+
+3
+00:00:14,725 --> 00:00:23,173
+wredis/_validation.py y 15 ejemplos en sync/validation previenen errores.
+
+4
+00:00:23,393 --> 00:00:28,483
+pip install wredis  |  Ep. 24/40: Serialización JSON segura con SerializationError

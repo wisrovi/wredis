@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,220
+¿Necesitas trazar cada INSERT, UPDATE y DELETE antes y después del cambio?
+
+2
+00:00:06,440 --> 00:00:14,323
+Con HA cubierta (Ep. 18), hoy vemos trazabilidad empresarial en wredis.forensic.
+
+3
+00:00:14,543 --> 00:00:22,149
+record_forensic_entry() escribe timestamp, before y after en _forensic_audit_log.
+
+4
+00:00:22,369 --> 00:00:27,416
+pip install wredis  |  Ep. 20/40: Suite 18_ghost_table_audit en acción
