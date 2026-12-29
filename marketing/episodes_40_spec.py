@@ -12,10 +12,10 @@ RAW_EPISODES = [
     ("ep01_wredis_sync_async_intro", "T1 · Ep. 1/40", "Redis en Python Sin Boilerplate: Sync y Async",
      "¿Sigues escribiendo clientes Redis crudos distintos para código síncrono y asyncio?",
      "Arranca la serie WRedis: 13 managers síncronos y 12 asíncronos sobre redis>=5.0.0.",
-     "wredis.sync y wredis.async_api unifican pools, reintentos y errores en Python >=3.10.",
+     "wredis.sync y wredis.async_api unifican pools, reintentos y errores en Python >=3.9.",
      "Ep. 2/40: RedisHashManager y objetos estructurados",
      ["from wredis.sync import RedisHashManager", "manager = RedisHashManager()", "manager.create_hash('users', '1', {'name': 'Alice'})", "user = manager.read_hash('users', '1')"],
-     "MIT  |  Python >=3.10  |  13 Sync + 12 Async", "EV-WR-001, EV-WR-003, EV-WR-004"),
+     "v1.1.1 MIT  |  Python >=3.9  |  13 Sync + 12 Async", "EV-WR-001, EV-WR-003, EV-WR-004"),
 
     ("ep02_hash_manager_sync_async", "T1 · Ep. 2/40", "RedisHashManager: Hashes Limpios Sync y Async",
      "¿Serializas diccionarios a mano antes de guardarlos en un Hash de Redis?",
@@ -30,7 +30,7 @@ RAW_EPISODES = [
      "Tras Hashes en Ep. 2, hoy simplificamos operaciones clave-valor con TTL.",
      "RedisKeyValueManager y AsyncRedisKeyValueManager encapsulan acceso y reintentos.",
      "Ep. 4/40: Decoradores @cache y @async_cache",
-     ["from wredis.sync import BaseManager, RedisKeyValueManager", "m = BaseManager()", "m.set('session:42', 'active')", "# Pool y reintentos integrados"],
+     ["from wredis.sync import RedisKeyValueManager", "m = RedisKeyValueManager()", "m.set('session:42', 'active')", "# Pool y reintentos integrados"],
      "2 Core Deps: redis>=5.0.0 & loguru", "EV-WR-002, EV-WR-003"),
 
     ("ep04_cache_decorator_ttl", "T1 · Ep. 4/40", "@cache y @async_cache con TTL Automático",

@@ -1,16 +1,15 @@
 {
   "repository": "wredis",
-  "version_pyproject": "0.9.5",
-  "version_readme_label": "v1.0.0 LTS",
+  "version": "1.1.1",
   "verified_at": "2026-12-29",
   "evidences": [
     {
       "id": "EV-WR-001",
-      "claim": "wredis es open source bajo licencia MIT, compatible con Python >=3.10 y empaquetado con hatchling (pyproject.toml declara version 0.9.5; README.md etiqueta WRedis v1.0.0 LTS)",
-      "value": "0.9.5 (pyproject) / v1.0.0 LTS (README) | MIT | Python >=3.10",
-      "source": "pyproject.toml & README.md",
-      "location": "pyproject.toml#L1-L24, README.md#L15",
-      "type": "manifest_and_docs",
+      "claim": "wredis v1.1.1 es open source bajo licencia MIT, compatible con Python >=3.9 y empaquetado con hatchling",
+      "value": "v1.1.1 | MIT | Python >=3.9",
+      "source": "pyproject.toml",
+      "location": "pyproject.toml#L1-L14",
+      "type": "manifest",
       "status": "VERIFIED"
     },
     {
@@ -78,11 +77,11 @@
     },
     {
       "id": "EV-WR-009",
-      "claim": "Cobertura documentada en README.md: 95%+ test coverage, 800+ unit tests, 38 integration tests (Redis real), 19 stress tests, más suites de ejemplos sync/, async/, basic/ y docker-compose en examples/environment/",
-      "value": "95%+ coverage | 800+ unit | 38 integration | 19 stress",
-      "source": "README.md & examples/",
-      "location": "README.md#L33",
-      "type": "documentation_and_examples",
+      "claim": "Suite de pruebas en tests/unit/ y ejemplos reproducibles en examples/ (sync/, async/, basic/, 18_ghost_table_audit/) más docker-compose en examples/environment/",
+      "value": "tests/unit/ + sync/async/basic/18_ghost_table_audit examples",
+      "source": "tests/ & examples/",
+      "location": "tests/unit/, examples/",
+      "type": "tests_and_examples",
       "status": "VERIFIED"
     },
     {
