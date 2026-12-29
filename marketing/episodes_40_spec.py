@@ -87,7 +87,7 @@ RAW_EPISODES = [
      "Tras Bitmaps en Ep. 9, hoy reducimos memoria de cardinalidad con HyperLogLog.",
      "RedisHyperLogLogManager y su par async estiman cardinalidad masiva.",
      "Ep. 11/40: Búsquedas geoespaciales con RedisGeoManager",
-     ["from wredis.sync import RedisHyperLogLogManager", "from wredis.async_api import AsyncRedisHyperLogLogManager", "# Estimación de únicos en memoria mínima"],
+     ["from wredis.sync import RedisHyperLogLogManager", "hll = RedisHyperLogLogManager()", "hll.add('visitors', 'u1', 'u2'); print(hll.count('visitors'))"],
      "HyperLogLog Sync & Async", "EV-WR-003, EV-WR-004"),
 
     ("ep11_geo_spatial_queries", "T2 · Ep. 11/40", "Geolocalización Rápida con RedisGeoManager",
@@ -95,7 +95,7 @@ RAW_EPISODES = [
      "Con HyperLogLog listo (Ep. 10), hoy indexamos ubicaciones en Redis.",
      "RedisGeoManager y AsyncRedisGeoManager facilitan búsquedas por radio.",
      "Ep. 12/40: Pub/Sub reactivo con decoradores",
-     ["from wredis.sync import RedisGeoManager", "from wredis.async_api import AsyncRedisGeoManager", "# Consultas geoespaciales en sync y async"],
+     ["from wredis.sync import RedisGeoManager", "geo = RedisGeoManager()", "geo.add_location('stores', 'madrid', -3.70, 40.41)"],
      "RedisGeoManager + AsyncRedisGeoManager", "EV-WR-003, EV-WR-004"),
 
     ("ep12_pubsub_reactive_channels", "T2 · Ep. 12/40", "Pub/Sub Reactivo en Tiempo Real con WRedis",
@@ -109,9 +109,9 @@ RAW_EPISODES = [
     ("ep13_queue_manager_workers", "T2 · Ep. 13/40", "Colas Ligeras de Tareas con RedisQueueManager",
      "¿Montas un bróker complejo solo para encolar trabajos ligeros en Python?",
      "Frente a Pub/Sub efímero (Ep. 12), hoy persistimos tareas en cola.",
-     "RedisQueueManager y AsyncRedisQueueManager ofrecen productor/consumidor limpio.",
+     "RedisQueueManager y AsyncRedisQueueManager ofrecen colas FIFO limpias para productores y consumidores.",
      "Ep. 14/40: Redis Streams para event sourcing",
-     ["from wredis.sync import RedisQueueManager", "from wredis.async_api import AsyncRedisQueueManager", "# Colas FIFO listas para workers Python"],
+     ["from wredis.sync import RedisQueueManager", "q = RedisQueueManager()", "@q.on_message('jobs')", "def handle_job(msg): print(msg)"],
      "Queue Sync & Async  |  examples/sync/queue", "EV-WR-003, EV-WR-004, EV-WR-009"),
 
     ("ep14_streams_event_log", "T2 · Ep. 14/40", "Redis Streams: Logs de Eventos con Consumidores",
@@ -119,7 +119,7 @@ RAW_EPISODES = [
      "Tras colas simples en Ep. 13, hoy usamos Redis Streams persistentes.",
      "RedisStreamManager y AsyncRedisStreamManager gestionan streams y grupos.",
      "Ep. 15/40: Pipelines batch para reducir round-trips",
-     ["from wredis.sync import RedisStreamManager", "from wredis import xadd", "# Event streaming persistente en Redis"],
+     ["from wredis.sync import RedisStreamManager", "s = RedisStreamManager()", "s.add_to_stream('orders', {'id': '1'})"],
      "RedisStreamManager + xadd() Helper", "EV-WR-003, EV-WR-008"),
 
     ("ep15_pipelines_batching", "T2 · Ep. 15/40", "Pipelines en Lote: Cero Round-Trips Extra",
@@ -127,7 +127,7 @@ RAW_EPISODES = [
      "Con Streams listos (Ep. 14), hoy agrupamos comandos en un solo envío.",
      "RedisPipelineManager y AsyncRedisPipelineManager ejecutan lotes en pipeline.",
      "Ep. 16/40: Transacciones atómicas MULTI/EXEC",
-     ["from wredis.sync import RedisPipelineManager", "from wredis.async_api import AsyncRedisPipelineManager", "# Agrupación batch en sync y asyncio"],
+     ["from wredis.sync import RedisPipelineManager", "p = RedisPipelineManager()", "p.mset_pipeline({'k1': 'v1', 'k2': 'v2'})"],
      "Pipeline Sync & Async  |  Batching", "EV-WR-003, EV-WR-004"),
 
     ("ep16_atomic_transactions", "T2 · Ep. 16/40", "Transacciones Atómicas con RedisTransactionManager",
@@ -135,7 +135,7 @@ RAW_EPISODES = [
      "Cerramos Temporada 2 tras pipelines (Ep. 15) asegurando atomicidad.",
      "RedisTransactionManager y AsyncRedisTransactionManager encapsulan transacciones.",
      "Temporada 3 · Ep. 17/40: Alta disponibilidad con Sentinel",
-     ["from wredis.sync import RedisTransactionManager", "from wredis.async_api import AsyncRedisTransactionManager", "# Operaciones atómicas en sync y async"],
+     ["from wredis.sync import RedisTransactionManager", "tx = RedisTransactionManager()", "tx.increment_atomic('counter', 1)"],
      "Transaction Sync & Async", "EV-WR-003, EV-WR-004"),
 
     # SEASON 3: Alta Disponibilidad, Auditoría Forense & Resiliencia (Ep 17-24)
@@ -206,7 +206,7 @@ RAW_EPISODES = [
     # SEASON 4: AsyncIO Real, FastAPI & Calidad de Ingeniería (Ep 25-32)
     ("ep25_real_asyncio_zero_threads", "T4 · Ep. 25/40", "AsyncIO Real sin Hilos con wredis.async_api",
      "¿Envuelves llamadas bloqueantes de Redis en run_in_executor?",
-     "Arranca Temporada 4: concurrencia asíncrona nativa en Python >=3.10.",
+     "Arranca Temporada 4: concurrencia asíncrona nativa en Python >=3.9.",
      "wredis.async_api usa asyncio nativo sobre redis>=5.0.0 sin hilos extra.",
      "Ep. 26/40: Integración directa con FastAPI",
      ["from wredis.async_api import AsyncRedisHashManager, AsyncRedisPipelineManager", "# Real asyncio, cero threads de bloqueo", "# Paridad completa con wredis.sync"],
@@ -256,17 +256,17 @@ RAW_EPISODES = [
      "¿No quieres instalar Redis manualmente en tu sistema operativo?",
      "Con tests claros (Ep. 30), hoy levantamos Redis local en un comando.",
      "examples/environment/docker-compose.yml y README incluyen stack Docker listo.",
-     "Ep. 32/40: Empaquetado Hatchling y Python 3.10–3.13",
+     "Ep. 32/40: Empaquetado Hatchling y Python >=3.9",
      ["# examples/environment/docker-compose.yml", "# Incluye Redis + redis-commander en :8081", "# Entorno reproducible para pruebas locales"],
      "Docker Compose Included  |  examples/environment", "EV-WR-009"),
 
     ("ep32_hatchling_minimal_footprint", "T4 · Ep. 32/40", "Solo 2 Dependencias Core y Empaquetado Hatchling",
      "¿Tus contenedores crecen cientos de megas por librerías sobrecargadas?",
      "Cerramos Temporada 4 tras Docker (Ep. 31) revisando pyproject.toml.",
-     "Solo redis>=5.0.0 y loguru>=0.7.0 para Python >=3.10 bajo licencia MIT.",
+     "Solo redis>=5.0.0 y loguru>=0.7.0 para Python >=3.9 bajo licencia MIT.",
      "Temporada 5 · Ep. 33/40: WRedis + WKafka Claim-Check 654x",
      ["# pyproject.toml: dependencies = ['redis>=5.0.0', 'loguru>=0.7.0']", "# build-backend = hatchling.build  |  MIT", "# Ligero para lambdas, workers y microservicios"],
-     "2 Core Deps  |  Hatchling  |  Python >=3.10", "EV-WR-001, EV-WR-002"),
+     "2 Core Deps  |  Hatchling  |  Python >=3.9", "EV-WR-001, EV-WR-002"),
 
     # SEASON 5: Ecosistema WisroviSuite, Patrones & Adopción (Ep 33-40)
     ("ep33_wredis_plus_wkafka_claim_check", "T5 · Ep. 33/40", "WRedis + WKafka: Claim-Check para Video 1080p",
@@ -326,7 +326,7 @@ RAW_EPISODES = [
      "100% Verifiable  |  Zero Hidden Details", "EV-WR-001"),
 
     ("ep40_grand_finale_start_today", "T5 · Ep. 40/40", "Final de Serie: Tu Redis Python Listo Hoy",
-     "¿Listo para unificar caché, colas, streams y HA en Python >=3.10?",
+     "¿Listo para unificar caché, colas, streams y HA en Python >=3.9?",
      "Llegamos al Episodio 40/40 tras recorrer 5 temporadas completas de WRedis.",
      "Instala con pip install wredis y audita código, tests y ejemplos en GitHub MIT.",
      "Serie completa · ¡Nos vemos en GitHub!",
@@ -350,6 +350,7 @@ def _phonetic_es(text: str) -> str:
         ("RedisSetManager", "redis set mánayer"),
         ("RedisSortedSetManager", "redis sórted set mánayer"),
         ("RedisQueueManager", "redis kiu mánayer"),
+        ("AsyncRedisQueueManager", "eísinc redis kiu mánayer"),
         ("RedisPubSubManager", "redis pab sab mánayer"),
         ("RedisStreamManager", "redis strim mánayer"),
         ("RedisPipelineManager", "redis paip lain mánayer"),
@@ -370,10 +371,23 @@ def _phonetic_es(text: str) -> str:
         ("asyncio", "eísinc io"),
         ("AsyncIO", "eísinc io"),
         ("Pub/Sub", "pab sab"),
+        ("set_bit", "set bit"),
+        ("get_bit", "get bit"),
+        ("count_bits", "caunt bits"),
+        ("get_ttl", "guet te te ele"),
+        ("extend_ttl", "ekstend te te ele"),
+        ("publish_message", "páblish mésach"),
+        ("on_message", "on mésach"),
+        ("mset_pipeline", "em set paip lain"),
+        ("increment_atomic", "íncrement atómic"),
+        ("add_to_stream", "ad tu strim"),
+        ("add_location", "ad loquéishon"),
         ("pip install", "pip instal"),
     ]
     for k, v in replacements:
         out = out.replace(k, v)
+    import re
+    out = re.sub(r"\b(\d+)/40\b", r"\1 de 40", out)
     return out
 
 
@@ -387,7 +401,7 @@ def get_episodes() -> list[dict]:
             ("ACTO 1  |  HOOK", hook, _phonetic_es(f"¡Ojo! {hook}"), "#38bdf8", "HOST_A", cohost),
             ("ACTO 2  |  RECAP & CONTEXTO", recap, _phonetic_es(recap), "#6366f1", "HOST_A", cohost),
             ("ACTO 3  |  SOLUCIÓN & DATOS", solution, _phonetic_es(solution), "#10b981", "HOST_B", host),
-            ("ACTO 4  |  PRUEBA & SIGUIENTE", f"pip install wredis  |  {next_ep}", _phonetic_es(f"Pruébalo en diez segundos con pip install doble ve redis, link en el comentario fijado. {next_ep}."), "#38bdf8", "HOST_B", host),
+            ("ACTO 4  |  PRUEBA & SIGUIENTE", f"pip install wredis  |  {next_ep}", _phonetic_es("¿Lo usarías? Comenta y prueba pip install doble ve redis."), "#38bdf8", "HOST_B", host),
         ]
         episodes.append({
             "num": idx + 1,

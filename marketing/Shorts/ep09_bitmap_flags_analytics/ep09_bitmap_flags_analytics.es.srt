@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,836
+¿Guardas millones de estados booleanos de usuarios en tablas pesadas?
+
+2
+00:00:06,056 --> 00:00:11,625
+Iniciamos Temporada 2: estructuras especializadas en WRedis.
+
+3
+00:00:11,845 --> 00:00:20,613
+RedisBitmapManager expone set_bit, get_bit, count_bits, get_ttl y extend_ttl.
+
+4
+00:00:20,833 --> 00:00:27,181
+pip install wredis  |  Ep. 10/40: HyperLogLog para conteos únicos masivos

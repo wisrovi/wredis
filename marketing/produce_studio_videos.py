@@ -235,10 +235,9 @@ def render_video_with_audio(ep: dict, audio_wav: Path, timings: list[tuple[float
     for fidx in range(total_frames):
         t = fidx / FPS
         act_idx = 0
-        for i, (s, e) in enumerate(timings):
-            if s <= t < e or (i == len(timings) - 1 and t >= s):
+        for i, (s, _e) in enumerate(timings):
+            if t >= s:
                 act_idx = i
-                break
 
         act_label, headline, _, accent, role, _ = ep["acts"][act_idx]
         act_start, act_end = timings[act_idx]
@@ -270,8 +269,8 @@ def render_video_with_audio(ep: dict, audio_wav: Path, timings: list[tuple[float
         y += 44
         for line in wrap_text(headline, f_title, width - 2 * pad, draw):
             draw.text((pad, y), line, font=f_title, fill="#f8fafc")
-            y += int(60 * scale)
-        y += 28
+            y += int(52 * scale)
+        y += 20
 
         if act_idx == 0:
             draw.rounded_rectangle([pad, y, width - pad, y + 180], radius=16, fill="#131c33", outline="#ef4444", width=2)
@@ -281,7 +280,10 @@ def render_video_with_audio(ep: dict, audio_wav: Path, timings: list[tuple[float
         elif act_idx == 1:
             draw.rounded_rectangle([pad, y, width - pad, y + 120], radius=16, fill="#131c33", outline="#6366f1", width=2)
             draw.text((pad + 26, y + 22), "ARQUITECTURA MODULAR SYNC & ASYNC", font=f_badge, fill="#818cf8")
-            draw.text((pad + 26, y + 62), f"{ep['title']}  |  Python >=3.10  |  MIT", font=f_sub, fill="#f8fafc")
+            card_txt = f"{ep['title']}  |  Python >=3.9  |  MIT"
+            if is_shorts and len(card_txt) > 44:
+                card_txt = f"{ep['title'][:24]}... | Py >=3.9 | MIT"
+            draw.text((pad + 26, y + 62), card_txt, font=f_sub, fill="#f8fafc")
             arch_p = ROOT / "assets" / "screenshots" / "arch_diagram.png"
             if arch_p.exists():
                 sc_img = Image.open(arch_p).convert("RGB")
@@ -305,9 +307,11 @@ def render_video_with_audio(ep: dict, audio_wav: Path, timings: list[tuple[float
             draw.rounded_rectangle([pad, y, width - pad, y + 76], radius=12, fill="#131c33", outline="#10b981", width=2)
             draw.text((pad + 24, y + 22), ep["metric"], font=f_sub, fill="#10b981")
         elif act_idx == 3:
+            frac = min(1.0, (t - act_start) / max((act_end - act_start) * 0.45, 0.8))
+            cmd_txt = "$ pip install wredis"[:max(2, int(20 * frac))]
             draw.rounded_rectangle([pad, y, width - pad, y + 150], radius=16, fill="#020617", outline="#10b981", width=3)
-            draw.text((pad + 28, y + 22), "$ pip install wredis", font=f_title, fill="#10b981")
-            draw.text((pad + 28, y + 88), "github.com/wisrovi/wredis  |  12 Estructuras MIT", font=f_sub, fill="#f8fafc")
+            draw.text((pad + 28, y + 22), cmd_txt, font=f_title, fill="#10b981")
+            draw.text((pad + 28, y + 88), "github.com/wisrovi/wredis  |  MIT", font=f_sub, fill="#f8fafc")
             portal_p = ROOT / "assets" / "screenshots" / "portal.png"
             if portal_p.exists():
                 sc_img = Image.open(portal_p).convert("RGB")
@@ -328,7 +332,12 @@ def render_video_with_audio(ep: dict, audio_wav: Path, timings: list[tuple[float
             draw.rounded_rectangle([bx, wy - bh, bx + bar_w, wy], radius=3, fill=spk_col)
 
         draw.rectangle([0, height - 110, width, height], fill="#131c33")
-        draw.text((pad, height - 72), headline[:88], font=f_cap, fill="#f8fafc")
+        cap_lines = wrap_text(headline, f_cap, width - 2 * pad, draw)
+        if len(cap_lines) > 1:
+            draw.text((pad, height - 92), cap_lines[0], font=f_cap, fill="#f8fafc")
+            draw.text((pad, height - 52), cap_lines[1], font=f_cap, fill="#cbd5e1")
+        else:
+            draw.text((pad, height - 72), cap_lines[0], font=f_cap, fill="#f8fafc")
 
         proc.stdin.write(img.tobytes())
 

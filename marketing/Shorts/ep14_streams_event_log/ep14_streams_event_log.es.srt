@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:04,951
+¿Tus mensajes Pub/Sub se pierden si un consumidor está caído?
+
+2
+00:00:05,171 --> 00:00:13,055
+Tras colas simples en Ep. 13, hoy usamos Redis Streams persistentes.
+
+3
+00:00:13,275 --> 00:00:22,235
+RedisStreamManager y AsyncRedisStreamManager gestionan streams y grupos.
+
+4
+00:00:22,455 --> 00:00:28,526
+pip install wredis  |  Ep. 15/40: Pipelines batch para reducir round-trips

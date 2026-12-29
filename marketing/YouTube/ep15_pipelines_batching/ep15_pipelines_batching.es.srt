@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,377
+¿Envías 500 comandos Redis uno a uno pagando 500 latencias de red?
+
+2
+00:00:05,597 --> 00:00:11,955
+Con Streams listos (Ep. 14), hoy agrupamos comandos en un solo envío.
+
+3
+00:00:12,175 --> 00:00:19,045
+RedisPipelineManager y AsyncRedisPipelineManager ejecutan lotes en pipeline.
+
+4
+00:00:19,265 --> 00:00:24,355
+pip install wredis  |  Ep. 16/40: Transacciones atómicas MULTI/EXEC

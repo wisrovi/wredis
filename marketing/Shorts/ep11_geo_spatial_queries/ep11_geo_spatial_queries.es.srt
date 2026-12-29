@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,239
+¿Calculas distancias entre coordenadas a mano en cada petición?
+
+2
+00:00:05,459 --> 00:00:11,721
+Con HyperLogLog listo (Ep. 10), hoy indexamos ubicaciones en Redis.
+
+3
+00:00:11,941 --> 00:00:18,341
+RedisGeoManager y AsyncRedisGeoManager facilitan búsquedas por radio.
+
+4
+00:00:18,561 --> 00:00:24,813
+pip install wredis  |  Ep. 12/40: Pub/Sub reactivo con decoradores
