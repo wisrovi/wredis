@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,860
+¿Listo para unificar caché, colas, streams y HA en Python >=3.9?
+
+2
+00:00:07,080 --> 00:00:13,022
+Llegamos al Episodio 40/40 tras recorrer 5 temporadas completas de WRedis.
+
+3
+00:00:13,242 --> 00:00:23,355
+Instala con pip install wredis y audita código, tests y ejemplos en GitHub MIT.
+
+4
+00:00:23,575 --> 00:00:28,675
+pip install wredis  |  Serie completa · ¡Nos vemos en GitHub!

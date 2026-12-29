@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,879
+¿Cuándo conviene WRedis y cuándo usar redis-py directamente?
+
+2
+00:00:06,099 --> 00:00:12,457
+Tras patrones de caché (Ep. 34), hoy comparamos trade-offs con honestidad.
+
+3
+00:00:12,677 --> 00:00:20,560
+Usa WRedis para paridad sync/async, @cache, HA y auditoría sin repetir código.
+
+4
+00:00:20,780 --> 00:00:26,808
+pip install wredis  |  Ep. 36/40: Documentación Sphinx y suites de ejemplo

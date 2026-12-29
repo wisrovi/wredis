@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,324
+¿Por qué auditamos el manifiesto antes de recomendar una librería?
+
+2
+00:00:05,544 --> 00:00:13,107
+Tras workers async en Ep. 38, hoy aplicamos transparencia de manifiestos.
+
+3
+00:00:13,327 --> 00:00:23,120
+pyproject.toml declara version 1.1.1, Python >=3.9, 2 deps core y licencia MIT.
+
+4
+00:00:23,340 --> 00:00:29,923
+pip install wredis  |  Ep. 40/40: Gran Final — Instala WRedis hoy mismo

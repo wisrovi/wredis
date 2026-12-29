@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,985
+¿Dónde consultas ejemplos de HA, caché y APIs sync/async?
+
+2
+00:00:06,205 --> 00:00:11,774
+Tras la comparativa de Ep. 35, hoy recorremos docs/source/.
+
+3
+00:00:11,994 --> 00:00:18,629
+El repo incluye guías Sphinx para instalación, quickstart, caché y HA.
+
+4
+00:00:18,849 --> 00:00:25,197
+pip install wredis  |  Ep. 37/40: Migración limpia de código síncrono a AsyncIO

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,655
+¿Orquestas múltiples workers async compartiendo Redis en paralelo?
+
+2
+00:00:05,875 --> 00:00:11,955
+Siguiendo la migración de Ep. 37, hoy vemos examples/async/base.
+
+3
+00:00:12,175 --> 00:00:18,480
+Ejemplos reales de operaciones concurrentes, workers async y múltiples DBs.
+
+4
+00:00:18,700 --> 00:00:23,053
+pip install wredis  |  Ep. 39/40: Auditoría transparente de manifiesto v1.1.1
