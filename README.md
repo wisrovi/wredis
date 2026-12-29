@@ -1,18 +1,24 @@
-<img width="1452" height="826" alt="image" src="https://github.com/user-attachments/assets/ec5277c7-ec3d-4df2-88a3-37937a318133" />
+
 
 <p align="center">
   <a href="https://pypi.org/project/wredis/"><img src="https://img.shields.io/pypi/v/wredis?style=for-the-badge&logo=pypi&color=3b82f6" alt="PyPI version" /></a>
-  <a href="https://pypi.org/project/wredis/"><img src="https://img.shields.io/pypi/dm/wredis?style=for-the-badge&color=10b981" alt="PyPI Downloads" /></a>
-  <a href="https://pypi.org/project/wredis/"><img src="https://img.shields.io/pypi/pyversions/wredis?style=for-the-badge&logo=python&color=ffd343&logoColor=black" alt="Python Versions" /></a>
+  <a href="https://pypi.org/project/wredis/"><img src="https://img.shields.io/pypi/dm/wredis?style=for-the-badge&color=blue" alt="PyPI Downloads" /></a>
+  <a href="https://pypi.org/project/wredis/"><img src="https://img.shields.io/pypi/pyversions/wredis.svg?style=for-the-badge&logo=python&color=3775A9" alt="Python versions" /></a>
   <a href="https://linkedin.com/in/wisrovi-rodriguez"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="https://wisrovi.dev"><img src="https://img.shields.io/badge/Author-wisrovi.dev-111827?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portal" /></a>
   <a href="https://orcid.org/0009-0005-0710-1861"><img src="https://img.shields.io/badge/ORCID-0009--0005--0710--1861-A6CE39?style=for-the-badge&logo=orcid&logoColor=white" alt="ORCID" /></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge" alt="License" /></a>
 </p>
 
+# 🚀 WRedis — Ultra-Fast Redis Cache, Distributed Locks & Streaming
+
 # WRedis 🚀
 
-**Production-Grade, High-Availability Python Client Suite for Redis with Dual Sync/Async APIs, Transparent Claim-Check RAM Offloading, and Enterprise Forensic Auditing.**
+<img width="1452" height="826" alt="image" src="https://github.com/user-attachments/assets/ec5277c7-ec3d-4df2-88a3-37937a318133" />
+
+
+
+## Description
 
 ---
 
@@ -407,4 +413,23 @@ pytest --cov=wredis tests/unit/
 
 ## 📜 License
 
-Distributed under the **MIT License**. Free for commercial, enterprise, and research applications.
+1. Navigate to the module folder of interest, e.g., `examples/bitmap/`.
+2. Run the scripts directly using:
+   ```bash
+   python read.py
+   python write.py
+   ```
+
+---
+
+## 👤 Autor & Afiliación Oficial
+
+* **William Steve Rodriguez Villamizar (Wisrovi)**
+* **Cargo:** Principal AI Engineer & Applied AI Solutions Architect | Scientific Researcher
+* 📧 **Email:** [wisrovi.rodriguez@gmail.com](mailto:wisrovi.rodriguez@gmail.com)
+* 🌐 **Portal Oficial:** [wisrovi.dev](https://wisrovi.dev)
+* 💼 **LinkedIn:** [wisrovi-rodriguez](https://www.linkedin.com/in/wisrovi-rodriguez/)
+* 🆔 **ORCID:** [0009-0005-0710-1861](https://orcid.org/0009-0005-0710-1861)
+* 📦 **PyPI:** [pypi.org/user/wisrovi/](https://pypi.org/user/wisrovi/)
+* 🐙 **GitHub:** [@wisrovi](https://github.com/wisrovi)
+
