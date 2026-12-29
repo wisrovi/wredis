@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,601
+¿Montas un bróker complejo solo para encolar trabajos ligeros en Python?
+
+2
+00:00:05,821 --> 00:00:11,806
+Frente a Pub/Sub efímero (Ep. 12), hoy persistimos tareas en cola.
+
+3
+00:00:12,026 --> 00:00:22,427
+RedisQueueManager y AsyncRedisQueueManager ofrecen colas FIFO limpias para productores y consumidores.
+
+4
+00:00:22,647 --> 00:00:28,109
+pip install wredis  |  Ep. 14/40: Redis Streams para event sourcing

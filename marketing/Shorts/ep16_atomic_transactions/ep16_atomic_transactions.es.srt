@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,185
+¿Temes condiciones de carrera al actualizar múltiples claves a la vez?
+
+2
+00:00:05,405 --> 00:00:11,209
+Cerramos Temporada 2 tras pipelines (Ep. 15) asegurando atomicidad.
+
+3
+00:00:11,429 --> 00:00:19,227
+RedisTransactionManager y AsyncRedisTransactionManager encapsulan transacciones.
+
+4
+00:00:19,447 --> 00:00:25,155
+pip install wredis  |  Temporada 3 · Ep. 17/40: Alta disponibilidad con Sentinel

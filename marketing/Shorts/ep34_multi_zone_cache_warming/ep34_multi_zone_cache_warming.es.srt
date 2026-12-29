@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,281
+¿Un cold start vacía tu caché y satura la base de datos primaria?
+
+2
+00:00:05,501 --> 00:00:12,595
+Tras Claim-Check en Ep. 33, hoy exploramos patrones avanzados en sync/cache.
+
+3
+00:00:12,815 --> 00:00:20,752
+examples/sync/cache cubre múltiples zonas, cache warming e invalidación.
+
+4
+00:00:20,972 --> 00:00:29,645
+pip install wredis  |  Ep. 35/40: Cuándo usar WRedis vs redis-py crudo

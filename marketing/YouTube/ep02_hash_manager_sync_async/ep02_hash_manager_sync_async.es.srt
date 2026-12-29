@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,167
+¿Serializas diccionarios a mano antes de guardarlos en un Hash de Redis?
+
+2
+00:00:06,387 --> 00:00:12,884
+En Ep. 1 vimos la arquitectura dual; hoy operamos Hashes con tipado claro.
+
+3
+00:00:13,104 --> 00:00:27,910
+RedisHashManager y AsyncRedisHashManager comparten interfaz en sync y async_api.
+
+4
+00:00:28,130 --> 00:00:42,831
+pip install wredis  |  Ep. 3/40: Claves simples con RedisKeyValueManager

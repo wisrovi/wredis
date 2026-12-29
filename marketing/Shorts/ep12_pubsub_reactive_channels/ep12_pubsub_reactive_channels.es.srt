@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,463
+¿Necesitas difundir notificaciones instantáneas entre workers Python?
+
+2
+00:00:05,683 --> 00:00:12,265
+Tras Geo en Ep. 11, hoy conectamos emisores y suscriptores en tiempo real.
+
+3
+00:00:12,485 --> 00:00:23,110
+RedisPubSubManager ofrece @manager.on_message(channel) y publish_message().
+
+4
+00:00:23,330 --> 00:00:30,147
+pip install wredis  |  Ep. 13/40: Colas de trabajo con RedisQueueManager

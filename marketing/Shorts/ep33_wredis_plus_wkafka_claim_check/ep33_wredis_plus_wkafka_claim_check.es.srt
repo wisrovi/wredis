@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,956
+¿Qué pasa cuando combinas WRedis con Apache Kafka en Visión Artificial?
+
+2
+00:00:07,176 --> 00:00:12,041
+Arranca la Temporada Final: sinergia real dentro de WisroviSuite.
+
+3
+00:00:12,261 --> 00:00:20,293
+WRedis actúa como almacén de payloads en el patrón Claim-Check junto a WKafka.
+
+4
+00:00:20,513 --> 00:00:25,517
+pip install wredis  |  Ep. 34/40: Caching multi-zona y cache warming

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,028
+¿Repites get, setex y json.loads en cada microservicio Python?
+
+2
+00:00:06,248 --> 00:00:13,524
+Tras Hashes en Ep. 2, hoy simplificamos operaciones clave-valor con TTL.
+
+3
+00:00:13,744 --> 00:00:21,265
+RedisKeyValueManager y AsyncRedisKeyValueManager encapsulan acceso y reintentos.
+
+4
+00:00:21,485 --> 00:00:35,588
+pip install wredis  |  Ep. 4/40: Decoradores @cache y @async_cache

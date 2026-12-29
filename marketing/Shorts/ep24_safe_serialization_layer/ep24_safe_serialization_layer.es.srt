@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,625
+¿Tu app falla con TypeError crudo al serializar payloads inválidos hacia Redis?
+
+2
+00:00:06,845 --> 00:00:20,307
+Cerramos Temporada 3 tras validación (Ep. 23) viendo wredis/_serializer.py.
+
+3
+00:00:20,527 --> 00:00:28,837
+serialize() envuelve json.dumps UTF-8 y convierte TypeError en SerializationError.
+
+4
+00:00:29,057 --> 00:00:34,200
+pip install wredis  |  Temporada 4 · Ep. 25/40: Asyncio real sin hilos en FastAPI

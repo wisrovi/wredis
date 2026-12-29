@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,239
+¿Envuelves llamadas bloqueantes de Redis en run_in_executor?
+
+2
+00:00:05,459 --> 00:00:12,190
+Arranca Temporada 4: concurrencia asíncrona nativa en Python >=3.9.
+
+3
+00:00:12,410 --> 00:00:26,384
+wredis.async_api usa asyncio nativo sobre redis>=5.0.0 sin hilos extra.
+
+4
+00:00:26,604 --> 00:00:32,216
+pip install wredis  |  Ep. 26/40: Integración directa con FastAPI

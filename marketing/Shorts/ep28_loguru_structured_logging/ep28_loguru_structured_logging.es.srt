@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:04,908
+¿Depuras comandos Redis en producción sin trazas claras?
+
+2
+00:00:05,128 --> 00:00:10,739
+Con el pool listo (Ep. 27), hoy activamos observabilidad con Loguru.
+
+3
+00:00:10,959 --> 00:00:19,312
+WRedis usa loguru>=0.7.0 como una de sus únicas 2 dependencias core.
+
+4
+00:00:19,532 --> 00:00:25,645
+pip install wredis  |  Ep. 29/40: 95% Cobertura, Mypy y Ruff

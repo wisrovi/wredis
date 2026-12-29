@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,348
+¿Confías en librerías de infraestructura sin gate mínimo de cobertura y tipado?
+
+2
+00:00:06,568 --> 00:00:14,825
+Tras Loguru en Ep. 28, hoy auditamos los gates reales de calidad en WRedis.
+
+3
+00:00:15,045 --> 00:00:23,120
+pyproject.toml exige fail_under=95 en cobertura junto con mypy y ruff.
+
+4
+00:00:23,340 --> 00:00:28,621
+pip install wredis  |  Ep. 30/40: Nota honesta sobre fakeredis en pytest

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,740
+¿Un solo nodo Redis se quedó corto de memoria o throughput?
+
+2
+00:00:05,960 --> 00:00:12,499
+Tras Sentinel en Ep. 17, hoy escalamos horizontalmente con Redis Cluster.
+
+3
+00:00:12,719 --> 00:00:22,000
+ClusterRedisManager en wredis.ha abstrae el clúster particionado.
+
+4
+00:00:22,220 --> 00:00:29,123
+pip install wredis  |  Ep. 19/40: Auditoría forense en _forensic_audit_log

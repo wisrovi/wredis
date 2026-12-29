@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,932
+¿Solo necesitas publicar un evento o encolar una tarea en 2 líneas?
+
+2
+00:00:06,152 --> 00:00:15,007
+Tras medir caché en Ep. 5, hoy vemos los atajos directos en wredis/__init__.py.
+
+3
+00:00:15,227 --> 00:00:21,958
+publish(), subscribe(), enqueue() y xadd() evitan instanciar managers manualmente.
+
+4
+00:00:22,178 --> 00:00:35,908
+pip install wredis  |  Ep. 7/40: Conjuntos únicos con RedisSetManager

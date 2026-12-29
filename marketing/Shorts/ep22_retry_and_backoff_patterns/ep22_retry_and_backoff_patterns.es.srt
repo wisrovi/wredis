@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,132
+¿Un microcorte de red hacia Redis tumba tus peticiones de usuario?
+
+2
+00:00:05,352 --> 00:00:15,145
+Con excepciones claras (Ep. 21), hoy añadimos resiliencia en wredis/_retry.py.
+
+3
+00:00:15,365 --> 00:00:21,765
+Los managers integran lógica de reintento y suite examples/sync/retry.
+
+4
+00:00:21,985 --> 00:00:28,472
+pip install wredis  |  Ep. 23/40: Validación previa de TTL, keys y scores

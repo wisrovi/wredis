@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,209
+¿Tu SET de visitantes únicos consume gigabytes de RAM en Redis?
+
+2
+00:00:06,429 --> 00:00:15,145
+Tras Bitmaps en Ep. 9, hoy reducimos memoria de cardinalidad con HyperLogLog.
+
+3
+00:00:15,365 --> 00:00:21,019
+RedisHyperLogLogManager y su par async estiman cardinalidad masiva.
+
+4
+00:00:21,239 --> 00:00:28,931
+pip install wredis  |  Ep. 11/40: Búsquedas geoespaciales con RedisGeoManager

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,487
+¿Pasar tu servicio Redis a asyncio te obliga a aprender otra API?
+
+2
+00:00:06,707 --> 00:00:16,126
+Con docs claras (Ep. 36), hoy comparamos wredis.sync vs wredis.async_api.
+
+3
+00:00:16,346 --> 00:00:22,565
+Los 12 managers async reflejan los nombres y contratos de los síncronos.
+
+4
+00:00:22,785 --> 00:00:28,995
+pip install wredis  |  Ep. 38/40: Patrones de workers concurrentes en AsyncIO
