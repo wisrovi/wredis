@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,487
+¿Clonaste un repo y pytest falló al instante por falta de mocks?
+
+2
+00:00:06,707 --> 00:00:12,553
+Siguiendo la cobertura de Ep. 29, hoy te damos el comando exacto sin sorpresas.
+
+3
+00:00:12,773 --> 00:00:25,445
+tests/conftest.py importa fakeredis; instala extras [dev] para correr pytest.
+
+4
+00:00:25,665 --> 00:00:32,429
+pip install wredis  |  Ep. 31/40: Docker Compose local en 10 segundos

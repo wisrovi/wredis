@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,228
+¿Tus contenedores crecen cientos de megas por librerías sobrecargadas?
+
+2
+00:00:05,448 --> 00:00:12,457
+Cerramos Temporada 4 tras Docker (Ep. 31) revisando pyproject.toml.
+
+3
+00:00:12,677 --> 00:00:24,517
+Solo redis>=5.0.0 y loguru>=0.7.0 para Python >=3.9 bajo licencia MIT.
+
+4
+00:00:24,737 --> 00:00:30,808
+pip install wredis  |  Temporada 5 · Ep. 33/40: WRedis + WKafka Claim-Check 654x

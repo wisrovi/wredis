@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,276
+¿Cómo conectas Redis a FastAPI con health checks y context managers?
+
+2
+00:00:07,496 --> 00:00:16,030
+Con async_api listo (Ep. 25), hoy vemos los patrones FastAPI del repositorio.
+
+3
+00:00:16,250 --> 00:00:25,211
+examples/async/base cubre health checks, context managers y FastAPI.
+
+4
+00:00:25,431 --> 00:00:31,555
+pip install wredis  |  Ep. 27/40: Connection pooling y health checks

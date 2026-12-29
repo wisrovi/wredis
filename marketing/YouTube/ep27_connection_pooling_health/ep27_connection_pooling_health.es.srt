@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:04,865
+¿Abres conexiones TCP nuevas hacia Redis en cada llamada?
+
+2
+00:00:05,085 --> 00:00:11,817
+Tras FastAPI en Ep. 26, hoy optimizamos conexiones con pooling.
+
+3
+00:00:12,037 --> 00:00:18,768
+BaseManager y AsyncBaseManager gestionan pools y verificación de salud.
+
+4
+00:00:18,988 --> 00:00:23,757
+pip install wredis  |  Ep. 28/40: Logging estructurado con Loguru

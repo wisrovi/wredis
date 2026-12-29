@@ -232,7 +232,7 @@ RAW_EPISODES = [
      "¿Depuras comandos Redis en producción sin trazas claras?",
      "Con el pool listo (Ep. 27), hoy activamos observabilidad con Loguru.",
      "WRedis usa loguru>=0.7.0 como una de sus únicas 2 dependencias core.",
-     "Ep. 29/40: 95%+ de cobertura y 800+ tests unitarios",
+     "Ep. 29/40: 95% Cobertura, Mypy y Ruff",
      ["from wredis.sync import RedisHashManager", "hashes = RedisHashManager(host='localhost', verbose=True)", "hashes.create_hash('audit:1', 'status', 'ok')"],
      "Loguru >=0.7.0  |  Only 2 Core Deps", "EV-WR-002"),
 
