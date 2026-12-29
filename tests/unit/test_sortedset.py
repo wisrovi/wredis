@@ -187,8 +187,17 @@ class TestRedisSortedSetManager:
         m.redis_client = redis_client
 
         redis_client.zadd("my_zset", {"a": 1})
-        m.delete_sorted_set("my_zset")
+        deleted = m.delete_sorted_set("my_zset")
+        assert deleted is True
         assert redis_client.exists("my_zset") == 0
+
+    def test_delete_sorted_set_not_exists(self, redis_client):
+        """Test deleting a non-existent sorted set."""
+        m = RedisSortedSetManager(host="localhost", verbose=False)
+        m.redis_client = redis_client
+
+        deleted = m.delete_sorted_set("nonexistent")
+        assert deleted is False
 
     def test_delete_sorted_set_error(self, redis_client):
         """Test delete_sorted_set with error."""
@@ -196,7 +205,8 @@ class TestRedisSortedSetManager:
         m.redis_client = redis_client
 
         with patch.object(redis_client, "delete", side_effect=Exception("Redis error")):
-            m.delete_sorted_set("my_zset")
+            result = m.delete_sorted_set("my_zset")
+            assert result is False
 
     def test_get_ttl_exists(self, redis_client):
         """Test getting TTL."""

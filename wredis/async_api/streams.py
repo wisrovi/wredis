@@ -1,5 +1,7 @@
 """Async Redis Stream Manager - real asyncio, no threads."""
 
+from __future__ import annotations
+
 import asyncio
 from collections.abc import Callable
 from typing import Any
@@ -64,11 +66,11 @@ class AsyncRedisStreamManager(AsyncBaseManager):
 
         try:
             message_id = await self.redis_client.xadd(key, data)
-            self.log(f"Added to stream '{key}' with ID {message_id}")
+            await self.log(f"Added to stream '{key}' with ID {message_id}")
 
             if ttl:
                 await self.redis_client.expire(key, ttl)
-                self.log(f"Set TTL of {ttl}s for stream '{key}'")
+                await self.log(f"Set TTL of {ttl}s for stream '{key}'")
 
             return message_id
         except (ValidationError, StreamError):
@@ -110,10 +112,10 @@ class AsyncRedisStreamManager(AsyncBaseManager):
                 self._tasks[stream_name] = asyncio.create_task(
                     self._listen_stream(stream_name)
                 )
-            self.log(
-                f"Registered consumer for stream '{stream_name}' "
-                f"with group '{group_name}' and consumer '{consumer_name}'"
-            )
+            # self.log(
+            #     f"Registered consumer for stream '{stream_name}' "
+            #     f"with group '{group_name}' and consumer '{consumer_name}'"
+            # )
             return func
 
         return decorator
@@ -130,7 +132,7 @@ class AsyncRedisStreamManager(AsyncBaseManager):
                     stream_name, group_name, id="0", mkstream=True
                 )
             except aredis.exceptions.ResponseError:
-                self.log(
+                await self.log(
                     f"Group '{group_name}' already exists for stream '{stream_name}'",
                     level="warning",
                 )
@@ -138,7 +140,7 @@ class AsyncRedisStreamManager(AsyncBaseManager):
             self._tasks[stream_name] = asyncio.create_task(
                 self._listen_stream(stream_name)
             )
-        self.log(f"Started listening on {len(self._tasks)} streams")
+        await self.log(f"Started listening on {len(self._tasks)} streams")
 
     async def _listen_stream(self, stream_name: str) -> None:
         """Listen to a single stream and process messages.
@@ -151,7 +153,7 @@ class AsyncRedisStreamManager(AsyncBaseManager):
         consumer_name = consumer_info["consumer_name"]
         callback = consumer_info["callback"]
 
-        self.log(f"Listening for messages on stream '{stream_name}'")
+        await self.log(f"Listening for messages on stream '{stream_name}'")
 
         try:
             while self.running:
@@ -172,7 +174,7 @@ class AsyncRedisStreamManager(AsyncBaseManager):
                                     )
                                     for k, v in data.items()
                                 }
-                                self.log(
+                                await self.log(
                                     f"Message from stream '{stream}': {decoded_data}"
                                 )
                                 if asyncio.iscoroutinefunction(callback):
@@ -183,14 +185,16 @@ class AsyncRedisStreamManager(AsyncBaseManager):
                                     stream_name, group_name, message_id
                                 )
                 except aredis.RedisError as e:
-                    self.log(
+                    await self.log(
                         f"Redis error on stream '{stream_name}': {e}", level="error"
                     )
                     await asyncio.sleep(1)
         except asyncio.CancelledError:
-            self.log(f"Listener for stream '{stream_name}' cancelled")
+            await self.log(f"Listener for stream '{stream_name}' cancelled")
         except Exception as e:
-            self.log(f"Unexpected error on stream '{stream_name}': {e}", level="error")
+            await self.log(
+                f"Unexpected error on stream '{stream_name}': {e}", level="error"
+            )
 
     async def read_from_stream(
         self, key: str, count: int = 1, block: int | None = None
@@ -243,7 +247,7 @@ class AsyncRedisStreamManager(AsyncBaseManager):
                 if messages
                 else []
             )
-            self.log(f"Read {len(decoded_messages)} messages from stream '{key}'")
+            await self.log(f"Read {len(decoded_messages)} messages from stream '{key}'")
             return decoded_messages
         except (ValidationError, StreamError):
             raise
@@ -255,14 +259,40 @@ class AsyncRedisStreamManager(AsyncBaseManager):
         self.running = False
         for stream_name, task in self._tasks.items():
             task.cancel()
-            self.log(f"Cancelling listener for stream '{stream_name}'")
+            await self.log(f"Cancelling listener for stream '{stream_name}'")
 
         if self._tasks:
             await asyncio.gather(*self._tasks.values(), return_exceptions=True)
 
         self._tasks.clear()
         self.consumers.clear()
-        self.log("All stream consumers stopped")
+        await self.log("All stream consumers stopped")
+
+    async def delete_stream(self, key: str) -> bool:
+        """Delete an entire stream key (all messages and consumer groups).
+
+        Args:
+            key: Stream name.
+
+        Returns:
+            True if the stream was deleted, False if it did not exist.
+
+        Raises:
+            ValidationError: If key is invalid.
+            StreamError: If the operation fails.
+        """
+        validate_key(key)
+
+        try:
+            result = await self.redis_client.delete(key)
+            deleted = result > 0
+            if deleted:
+                await self.log(f"Deleted stream '{key}'")
+            else:
+                await self.log(f"Stream '{key}' does not exist.", level="warning")
+            return deleted
+        except aredis.RedisError as e:
+            raise StreamError(f"Failed to delete stream '{key}': {e}") from e
 
     async def close(self) -> None:
         """Stop consumers and close connection pool."""

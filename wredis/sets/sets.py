@@ -1,11 +1,15 @@
+"""Redis sets management implementation."""
+
+from __future__ import annotations
+
 import redis
 from loguru import logger
 
 
 class RedisSetManager:
-    """
-    Manages Redis set operations, including adding elements, checking membership,
-    removing elements, and managing TTL (Time-to-Live) for set keys.
+    """Manages Redis set operations.
+
+    Includes adding elements, checking membership, removing elements, and managing TTL (Time-to-Live).
 
     Attributes:
         redis_client (redis.StrictRedis): Redis client instance.
@@ -19,8 +23,7 @@ class RedisSetManager:
         db: int = 0,
         verbose: bool = True,
     ):
-        """
-        Initializes the RedisSetManager with connection details.
+        """Initializes the RedisSetManager with connection details.
 
         Args:
             host (str): Hostname of the Redis server.
@@ -32,8 +35,7 @@ class RedisSetManager:
         self.verbose = verbose
 
     def log(self, message: str, level: str = "info") -> None:
-        """
-        Logs a message if verbose mode is enabled.
+        """Logs a message if verbose mode is enabled.
 
         Args:
             message (str): The message to log.
@@ -43,8 +45,7 @@ class RedisSetManager:
             getattr(logger, level)(message)
 
     def add_to_set(self, key: str, *values: str, ttl: int = -1) -> None:
-        """
-        Adds one or more elements to a set and optionally sets a TTL.
+        """Adds one or more elements to a set and optionally sets a TTL.
 
         Args:
             key (str): Name of the set in Redis.
@@ -62,8 +63,7 @@ class RedisSetManager:
             logger.error(f"Error adding to set '{key}': {e}")
 
     def get_set_members(self, key: str) -> set:
-        """
-        Retrieves all members of a set.
+        """Retrieves all members of a set.
 
         Args:
             key (str): Name of the set in Redis.
@@ -79,9 +79,26 @@ class RedisSetManager:
             logger.error(f"Error retrieving members of set '{key}': {e}")
             return set()
 
-    def is_member(self, key: str, value: str) -> bool:
+    def exist(self, key: str) -> bool:
+        """Checks if a set key exists.
+
+        Args:
+            key (str): Name of the set in Redis.
+
+        Returns:
+            bool: True if the set exists, False otherwise.
         """
-        Checks if an element is a member of the set.
+        try:
+            result = self.redis_client.exists(key)
+            exists = result > 0
+            self.log(f"Check existence of set '{key}': {exists}")
+            return exists
+        except Exception as e:
+            logger.error(f"Error checking existence of set '{key}': {e}")
+            return False
+
+    def is_member(self, key: str, value: str) -> bool:
+        """Checks if an element is a member of the set.
 
         Args:
             key (str): Name of the set in Redis.
@@ -101,8 +118,7 @@ class RedisSetManager:
             return False
 
     def remove_from_set(self, key: str, *values: str) -> None:
-        """
-        Removes one or more elements from a set.
+        """Removes one or more elements from a set.
 
         Args:
             key (str): Name of the set in Redis.
@@ -114,9 +130,29 @@ class RedisSetManager:
         except Exception as e:
             logger.error(f"Error removing from set '{key}': {e}")
 
-    def get_ttl(self, key: str) -> int | None:
+    def delete_set(self, key: str) -> bool:
+        """Deletes the entire set key.
+
+        Args:
+            key (str): Name of the set in Redis.
+
+        Returns:
+            bool: True if the set was deleted, False otherwise.
         """
-        Retrieves the remaining TTL (Time-to-Live) of a set.
+        try:
+            result = self.redis_client.delete(key)
+            deleted = result > 0
+            if deleted:
+                self.log(f"Deleted entire set '{key}'.")
+            else:
+                self.log(f"Set '{key}' does not exist.", level="warning")
+            return deleted
+        except Exception as e:
+            logger.error(f"Error deleting set '{key}': {e}")
+            return False
+
+    def get_ttl(self, key: str) -> int | None:
+        """Retrieves the remaining TTL (Time-to-Live) of a set.
 
         Args:
             key (str): Name of the set in Redis.
@@ -138,8 +174,7 @@ class RedisSetManager:
             return None
 
     def extend_ttl(self, key: str, ttl: int) -> None:
-        """
-        Extends or sets a new TTL for the set.
+        """Extends or sets a new TTL for the set.
 
         Args:
             key (str): Name of the set in Redis.

@@ -251,3 +251,30 @@ class TestAsyncRedisGeoManagerSearchNearbyWithDistance:
         manager.redis_client = mock_client
         results = await manager.search_nearby_with_distance("cities", 0, 0, 100)
         assert results == []
+
+
+class TestAsyncRedisGeoManagerDeleteGeo:
+    """Tests for delete_geo method."""
+
+    @pytest.mark.asyncio
+    async def test_delete_geo_existing(self, async_client, manager):
+        manager.redis_client = async_client
+        await manager.add_location("cities", "Paris", 2.3522, 48.8566)
+        result = await manager.delete_geo("cities")
+        assert result is True
+        exists = await async_client.exists("cities")
+        assert exists == 0
+
+    @pytest.mark.asyncio
+    async def test_delete_geo_nonexistent(self, async_client, manager):
+        manager.redis_client = async_client
+        result = await manager.delete_geo("nonexistent")
+        assert result is False
+
+    @pytest.mark.asyncio
+    async def test_delete_geo_error(self, manager):
+        mock_client = AsyncMock()
+        mock_client.delete.side_effect = Exception("error")
+        manager.redis_client = mock_client
+        result = await manager.delete_geo("cities")
+        assert result is False

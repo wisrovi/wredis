@@ -3,27 +3,31 @@
 Quick Start:
     # Sync
     from wredis.sync import RedisHashManager
-
     manager = RedisHashManager()
-    manager.set("user:1", {"name": "Alice"})
-    user = manager.get("user:1")
+    manager.create_hash("user:1", "profile", {"name": "Alice"})
+    user = manager.read_hash("user:1", "profile")
 
     # Async
-    from wredis.aioredis import AsyncRedisHashManager
-
+    from wredis.aio import RedisHashManager
     async def main():
-        manager = AsyncRedisHashManager()
-        await manager.set("user:1", {"name": "Alice"})
-        user = await manager.get("user:1")
+        manager = RedisHashManager()
+        await manager.create_hash("user:1", "profile", {"name": "Alice"})
+        user = await manager.read_hash("user:1", "profile")
 
-For more: from wredis.sync import * or from wredis.aioredis import *
+For more: from wredis.sync import ... or from wredis.aio import ...
 """
+
+from __future__ import annotations
+
+__version__ = "1.1.1"
 
 from collections.abc import Callable
 from typing import Any
 
 from wredis.bitmap import RedisBitmapManager
+from wredis.forensic import record_forensic_entry
 from wredis.hash import RedisHashManager
+from wredis.keyvalue import RedisKeyValueManager
 from wredis.pubsub import RedisPubSubManager
 from wredis.queue import RedisQueueManager
 from wredis.sets import RedisSetManager
@@ -33,11 +37,13 @@ from wredis.streams import RedisStreamManager
 __all__ = [
     "RedisBitmapManager",
     "RedisHashManager",
+    "RedisKeyValueManager",
     "RedisPubSubManager",
     "RedisQueueManager",
     "RedisSetManager",
     "RedisSortedSetManager",
     "RedisStreamManager",
+    "record_forensic_entry",
     "enqueue",
     "publish",
     "subscribe",
@@ -91,7 +97,7 @@ def subscribe(
     manager = RedisPubSubManager(host=host, port=port, db=db, verbose=False)
 
     @manager.on_message(channel)
-    def handler(message):  # type: ignore[misc]
+    def handler(message: Any) -> None:  # type: ignore[misc]
         callback(message)
 
     return manager

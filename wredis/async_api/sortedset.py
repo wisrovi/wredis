@@ -1,5 +1,7 @@
 """Async Redis Sorted Set Manager."""
 
+from __future__ import annotations
+
 import redis.asyncio as redis
 from loguru import logger
 
@@ -41,6 +43,24 @@ class AsyncRedisSortedSetManager:
                 await self.log(f"Set TTL of {ttl} seconds for sorted set '{key}'")
         except Exception as e:
             logger.error(f"Error adding to sorted set '{key}': {e}")
+
+    async def exist(self, key: str) -> bool:
+        """Checks if a sorted set key exists asynchronously.
+
+        Args:
+            key (str): Name of the sorted set in Redis.
+
+        Returns:
+            bool: True if the sorted set exists, False otherwise.
+        """
+        try:
+            result = await self.redis_client.exists(key)
+            exists = result > 0
+            await self.log(f"Check existence of sorted set '{key}': {exists}")
+            return exists
+        except Exception as e:
+            logger.error(f"Error checking existence of sorted set '{key}': {e}")
+            return False
 
     async def get_sorted_set(
         self, key: str, start: int = 0, stop: int = -1, with_scores: bool = False
@@ -117,13 +137,26 @@ class AsyncRedisSortedSetManager:
             )
             return None
 
-    async def delete_sorted_set(self, key: str) -> None:
-        """Delete the entire sorted set."""
+    async def delete_sorted_set(self, key: str) -> bool:
+        """Delete the entire sorted set.
+
+        Args:
+            key: Name of the sorted set in Redis.
+
+        Returns:
+            True if the sorted set was deleted, False otherwise.
+        """
         try:
-            await self.redis_client.delete(key)
-            await self.log(f"Deleted entire sorted set '{key}'")
+            result = await self.redis_client.delete(key)
+            deleted = result > 0
+            if deleted:
+                await self.log(f"Deleted entire sorted set '{key}'")
+            else:
+                await self.log(f"Sorted set '{key}' does not exist.", level="warning")
+            return deleted
         except Exception as e:
             logger.error(f"Error deleting sorted set '{key}': {e}")
+            return False
 
     async def set_ttl(self, key: str, ttl: int) -> None:
         """Set a TTL for an existing sorted set."""

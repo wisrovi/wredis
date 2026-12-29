@@ -41,6 +41,35 @@ class TestRedisHyperLogLogManager:
         ):
             manager.add("visitors", "user1")
 
+    def test_delete_hyperloglog(self, redis_client):
+        """Test deleting a HyperLogLog key."""
+        manager = RedisHyperLogLogManager(host="localhost", verbose=False)
+        manager.redis_client = redis_client
+
+        manager.add("visitors", "user1", "user2")
+        deleted = manager.delete_hyperloglog("visitors")
+        assert deleted is True
+        assert redis_client.exists("visitors") == 0
+
+    def test_delete_hyperloglog_not_exists(self, redis_client):
+        """Test deleting a non-existent HyperLogLog key."""
+        manager = RedisHyperLogLogManager(host="localhost", verbose=False)
+        manager.redis_client = redis_client
+
+        deleted = manager.delete_hyperloglog("nonexistent")
+        assert deleted is False
+
+    def test_delete_hyperloglog_error(self, redis_client):
+        """Test delete_hyperloglog with error handling."""
+        manager = RedisHyperLogLogManager(host="localhost", verbose=False)
+        manager.redis_client = redis_client
+
+        with patch.object(
+            manager.redis_client, "delete", side_effect=Exception("Redis error")
+        ):
+            result = manager.delete_hyperloglog("visitors")
+            assert result is False
+
     def test_count(self, redis_client):
         """Test counting unique elements."""
         manager = RedisHyperLogLogManager(host="localhost", verbose=False)

@@ -1,5 +1,7 @@
 """Async Redis Set Manager."""
 
+from __future__ import annotations
+
 import redis.asyncio as redis
 from loguru import logger
 
@@ -52,6 +54,24 @@ class AsyncRedisSetManager:
             logger.error(f"Error retrieving members of set '{key}': {e}")
             return set()
 
+    async def exist(self, key: str) -> bool:
+        """Checks if a set key exists asynchronously.
+
+        Args:
+            key (str): Name of the set in Redis.
+
+        Returns:
+            bool: True if the set exists, False otherwise.
+        """
+        try:
+            result = await self.redis_client.exists(key)
+            exists = result > 0
+            await self.log(f"Check existence of set '{key}': {exists}")
+            return exists
+        except Exception as e:
+            logger.error(f"Error checking existence of set '{key}': {e}")
+            return False
+
     async def is_member(self, key: str, value: str) -> bool:
         """Check if an element is a member of the set."""
         try:
@@ -71,6 +91,27 @@ class AsyncRedisSetManager:
             await self.log(f"Removed from set '{key}': {values}")
         except Exception as e:
             logger.error(f"Error removing from set '{key}': {e}")
+
+    async def delete_set(self, key: str) -> bool:
+        """Delete the entire set key.
+
+        Args:
+            key: Name of the set in Redis.
+
+        Returns:
+            True if the set was deleted, False otherwise.
+        """
+        try:
+            result = await self.redis_client.delete(key)
+            deleted = result > 0
+            if deleted:
+                await self.log(f"Deleted entire set '{key}'.")
+            else:
+                await self.log(f"Set '{key}' does not exist.", level="warning")
+            return deleted
+        except Exception as e:
+            logger.error(f"Error deleting set '{key}': {e}")
+            return False
 
     async def get_ttl(self, key: str) -> int | None:
         """Retrieve the TTL of a set."""

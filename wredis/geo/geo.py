@@ -1,5 +1,7 @@
 """Redis Geo Manager - Geographic operations with Redis."""
 
+from __future__ import annotations
+
 from typing import Any
 
 import redis
@@ -48,6 +50,45 @@ class RedisGeoManager:
             self.log(f"Added location '{location}' to key '{key}'")
         except Exception as e:
             logger.error(f"Error adding location to key '{key}': {e}")
+
+    def exist(self, key: str) -> bool:
+        """Checks if a geo key exists.
+
+        Args:
+            key (str): The Redis key for geographic data.
+
+        Returns:
+            bool: True if the key exists, False otherwise.
+        """
+        try:
+            result = self.redis_client.exists(key)
+            exists = result > 0
+            self.log(f"Check existence of geo key '{key}': {exists}")
+            return exists
+        except Exception as e:
+            logger.error(f"Error checking existence of geo key '{key}': {e}")
+            return False
+
+    def delete_geo(self, key: str) -> bool:
+        """Deletes the entire geo key (all stored locations).
+
+        Args:
+            key (str): The Redis key for geographic data.
+
+        Returns:
+            bool: True if the geo key was deleted, False otherwise.
+        """
+        try:
+            result = self.redis_client.delete(key)
+            deleted = result > 0
+            if deleted:
+                self.log(f"Deleted geo key '{key}'.")
+            else:
+                self.log(f"Geo key '{key}' does not exist.", level="warning")
+            return deleted
+        except Exception as e:
+            logger.error(f"Error deleting geo key '{key}': {e}")
+            return False
 
     def get_distance(
         self, key: str, location1: str, location2: str, unit: str = "km"

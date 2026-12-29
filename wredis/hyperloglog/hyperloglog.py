@@ -1,5 +1,7 @@
 """Redis HyperLogLog Manager - probabilistic counting."""
 
+from __future__ import annotations
+
 import redis
 from loguru import logger
 
@@ -42,6 +44,45 @@ class RedisHyperLogLogManager:
             self.log(f"Added {len(values)} elements to HyperLogLog '{key}'")
         except Exception as e:
             logger.error(f"Error adding to HyperLogLog '{key}': {e}")
+
+    def exist(self, key: str) -> bool:
+        """Checks if a HyperLogLog key exists.
+
+        Args:
+            key (str): The Redis key for the HyperLogLog.
+
+        Returns:
+            bool: True if the key exists, False otherwise.
+        """
+        try:
+            result = self.redis_client.exists(key)
+            exists = result > 0
+            self.log(f"Check existence of HLL key '{key}': {exists}")
+            return exists
+        except Exception as e:
+            logger.error(f"Error checking existence of HLL key '{key}': {e}")
+            return False
+
+    def delete_hyperloglog(self, key: str) -> bool:
+        """Deletes the entire HyperLogLog key.
+
+        Args:
+            key (str): The Redis key for the HyperLogLog.
+
+        Returns:
+            bool: True if the HyperLogLog was deleted, False otherwise.
+        """
+        try:
+            result = self.redis_client.delete(key)
+            deleted = result > 0
+            if deleted:
+                self.log(f"Deleted HyperLogLog '{key}'.")
+            else:
+                self.log(f"HyperLogLog '{key}' does not exist.", level="warning")
+            return deleted
+        except Exception as e:
+            logger.error(f"Error deleting HyperLogLog '{key}': {e}")
+            return False
 
     def count(self, *keys: str) -> int:
         """Get estimated unique element count.

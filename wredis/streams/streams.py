@@ -1,5 +1,7 @@
 """Redis Stream Manager with proper error handling and validation."""
 
+from __future__ import annotations
+
 import signal
 import sys
 import threading
@@ -244,10 +246,37 @@ class RedisStreamManager(BaseManager):
         self.consumers.clear()
         self.log("All stream consumers stopped")
 
+    def delete_stream(self, key: str) -> bool:
+        """Delete an entire stream key (all messages and consumer groups).
+
+        Args:
+            key: Stream name.
+
+        Returns:
+            True if the stream was deleted, False if it did not exist.
+
+        Raises:
+            ValidationError: If key is invalid.
+            StreamError: If the operation fails.
+        """
+        validate_key(key)
+
+        try:
+            result = self.redis_client.delete(key)
+            deleted = result > 0
+            if deleted:
+                self.log(f"Deleted stream '{key}'")
+            else:
+                self.log(f"Stream '{key}' does not exist.", level="warning")
+            return deleted
+        except redis.RedisError as e:
+            raise StreamError(f"Failed to delete stream '{key}': {e}") from e
+
     def wait(self) -> None:
         """Keep the program running until SIGINT."""
 
-        def signal_handler(sig, frame):
+        def signal_handler(sig: int, frame: Any) -> None:
+            """Handle SIGINT signal."""
             self.log("Stopping stream consumers")
             self.stop_consumers()
 

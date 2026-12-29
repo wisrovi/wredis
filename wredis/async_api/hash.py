@@ -1,5 +1,7 @@
 """Async Redis Hash Manager."""
 
+from __future__ import annotations
+
 import contextlib
 import json
 
@@ -59,6 +61,24 @@ class AsyncRedisHashManager:
                 await self.log(f"Set TTL of {ttl} seconds for hash '{hash_name}'")
         except Exception as e:
             logger.error(f"Error writing to hash '{hash_name}': {e}")
+
+    async def exist(self, hash_name: str) -> bool:
+        """Checks if a Redis hash exists asynchronously.
+
+        Args:
+            hash_name (str): Name of the hash in Redis.
+
+        Returns:
+            bool: True if the hash exists, False otherwise.
+        """
+        try:
+            result = await self.redis_client.exists(hash_name)
+            exists = result > 0
+            await self.log(f"Check existence of hash '{hash_name}': {exists}")
+            return exists
+        except Exception as e:
+            logger.error(f"Error checking existence of hash '{hash_name}': {e}")
+            return False
 
     async def read_hash(self, hash_name: str, key: str) -> dict | str | None:
         """Read a key-value pair from a Redis hash.
@@ -126,6 +146,27 @@ class AsyncRedisHashManager:
                 )
         except Exception as e:
             logger.error(f"Error deleting field '{key}' from hash '{hash_name}': {e}")
+
+    async def delete_hash(self, hash_name: str) -> bool:
+        """Delete the entire hash (all fields and the key itself).
+
+        Args:
+            hash_name (str): Name of the hash in Redis.
+
+        Returns:
+            bool: True if the hash was deleted, False otherwise.
+        """
+        try:
+            result = await self.redis_client.delete(hash_name)
+            deleted = result > 0
+            if deleted:
+                await self.log(f"Deleted entire hash '{hash_name}'.")
+            else:
+                await self.log(f"Hash '{hash_name}' does not exist.", level="warning")
+            return deleted
+        except Exception as e:
+            logger.error(f"Error deleting hash '{hash_name}': {e}")
+            return False
 
     async def read_all_hash(self, hash_name: str) -> dict | None:
         """Read all fields and values from a Redis hash."""

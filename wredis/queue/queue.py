@@ -1,5 +1,8 @@
 """Redis Queue Manager with proper error handling and validation."""
 
+from __future__ import annotations
+
+import gzip
 import json
 import signal
 import sys
@@ -8,7 +11,6 @@ from collections.abc import Callable
 from typing import Any
 
 import redis
-import gzip
 
 from wredis._base import BaseManager
 from wredis._exceptions import QueueError, ValidationError
@@ -45,6 +47,7 @@ class RedisQueueManager(BaseManager):
             port: Redis port.
             db: Redis database number.
             max_retries: Maximum retries on error.
+            compress: Whether to compress messages with gzip.
             verbose: Enable logging.
         """
         super().__init__(host=host, port=port, db=db, verbose=verbose)
@@ -55,7 +58,9 @@ class RedisQueueManager(BaseManager):
         self.max_retries = max_retries
         self.compress = compress
 
-    def on_message(self, queue_name: str):
+    def on_message(
+        self, queue_name: str
+    ) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         """Decorator to register a callback for a queue.
 
         Args:
@@ -70,7 +75,7 @@ class RedisQueueManager(BaseManager):
         """
         validate_key(queue_name)
 
-        def decorator(func):
+        def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
             if queue_name in self.callbacks:
                 raise QueueError(
                     f"Callback already registered for queue '{queue_name}'"
@@ -80,7 +85,7 @@ class RedisQueueManager(BaseManager):
 
         return decorator
 
-    def _consume_queue(self, queue_name: str, callback) -> None:
+    def _consume_queue(self, queue_name: str, callback: Callable[..., Any]) -> None:
         """Consume elements from a queue and execute callback.
 
         Args:
@@ -173,7 +178,7 @@ class RedisQueueManager(BaseManager):
         validate_ttl(ttl)
 
         try:
-            json_data = serialize(data)
+            json_data: str | bytes = serialize(data)
             if self.compress:
                 # use gzip compression for large messages
                 json_data = gzip.compress(json_data.encode("utf-8"))
@@ -213,10 +218,37 @@ class RedisQueueManager(BaseManager):
                 f"Failed to get length of queue '{queue_name}': {e}"
             ) from e
 
+    def delete_queue(self, queue_name: str) -> bool:
+        """Delete the entire queue key (all pending messages).
+
+        Args:
+            queue_name: Name of the queue.
+
+        Returns:
+            True if the queue was deleted, False if it did not exist.
+
+        Raises:
+            ValidationError: If queue_name is invalid.
+            QueueError: If the operation fails.
+        """
+        validate_key(queue_name)
+
+        try:
+            result = self.redis_client.delete(queue_name)
+            deleted = result > 0
+            if deleted:
+                self.log(f"Deleted queue '{queue_name}'")
+            else:
+                self.log(f"Queue '{queue_name}' does not exist.", level="warning")
+            return deleted
+        except redis.RedisError as e:
+            raise QueueError(f"Failed to delete queue '{queue_name}': {e}") from e
+
     def wait(self) -> None:
         """Keep the program running until SIGINT."""
 
-        def signal_handler(sig, frame):
+        def signal_handler(sig: int, frame: Any) -> None:
+            """Handle SIGINT signal."""
             self.log("Stopping due to user interruption")
             self.stop()
 

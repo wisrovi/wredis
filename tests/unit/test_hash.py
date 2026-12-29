@@ -45,6 +45,23 @@ class TestRedisHashManager:
         with patch.object(redis_client, "hset", side_effect=Exception("Redis error")):
             m.create_hash("my_hash", "key1", "value")
 
+    def test_exist(self, redis_client):
+        """Test existence check."""
+        m = RedisHashManager(host="localhost", verbose=False)
+        m.redis_client = redis_client
+
+        redis_client.hset("my_hash", "key1", b"value")
+        assert m.exist("my_hash") is True
+        assert m.exist("nonexistent") is False
+
+    def test_exist_error(self, redis_client):
+        """Test exist with error handling."""
+        m = RedisHashManager(host="localhost", verbose=False)
+        m.redis_client = redis_client
+
+        with patch.object(redis_client, "exists", side_effect=Exception("Redis error")):
+            assert m.exist("my_hash") is False
+
     def test_read_hash_exists(self, redis_client):
         """Test reading existing hash field."""
         m = RedisHashManager(host="localhost", verbose=False)
@@ -140,6 +157,33 @@ class TestRedisHashManager:
 
         with patch.object(redis_client, "hdel", side_effect=Exception("Redis error")):
             m.delete_hash_field("my_hash", "key1")
+
+    def test_delete_hash_exists(self, redis_client):
+        """Test deleting the entire hash."""
+        m = RedisHashManager(host="localhost", verbose=False)
+        m.redis_client = redis_client
+
+        redis_client.hset("my_hash", "key1", b"value")
+        deleted = m.delete_hash("my_hash")
+        assert deleted is True
+        assert redis_client.exists("my_hash") == 0
+
+    def test_delete_hash_not_exists(self, redis_client):
+        """Test deleting a non-existent hash."""
+        m = RedisHashManager(host="localhost", verbose=False)
+        m.redis_client = redis_client
+
+        deleted = m.delete_hash("nonexistent")
+        assert deleted is False
+
+    def test_delete_hash_error(self, redis_client):
+        """Test delete_hash with error."""
+        m = RedisHashManager(host="localhost", verbose=False)
+        m.redis_client = redis_client
+
+        with patch.object(redis_client, "delete", side_effect=Exception("Redis error")):
+            result = m.delete_hash("my_hash")
+            assert result is False
 
     def test_read_all_hash_exists(self, redis_client):
         """Test reading all hash fields."""

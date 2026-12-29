@@ -1,5 +1,7 @@
 """Async Redis Geo Manager - Geographic operations with Redis."""
 
+from __future__ import annotations
+
 from typing import Any
 
 import redis.asyncio as redis
@@ -41,6 +43,45 @@ class AsyncRedisGeoManager:
             await self.log(f"Added location '{location}' to key '{key}'")
         except Exception as e:
             logger.error(f"Error adding location to key '{key}': {e}")
+
+    async def exist(self, key: str) -> bool:
+        """Checks if a geo key exists asynchronously.
+
+        Args:
+            key (str): The Redis key for geographic data.
+
+        Returns:
+            bool: True if the key exists, False otherwise.
+        """
+        try:
+            result = await self.redis_client.exists(key)
+            exists = result > 0
+            await self.log(f"Check existence of geo key '{key}': {exists}")
+            return exists
+        except Exception as e:
+            logger.error(f"Error checking existence of geo key '{key}': {e}")
+            return False
+
+    async def delete_geo(self, key: str) -> bool:
+        """Delete the entire geo key (all stored locations).
+
+        Args:
+            key (str): The Redis key for geographic data.
+
+        Returns:
+            bool: True if the geo key was deleted, False otherwise.
+        """
+        try:
+            result = await self.redis_client.delete(key)
+            deleted = result > 0
+            if deleted:
+                await self.log(f"Deleted geo key '{key}'.")
+            else:
+                await self.log(f"Geo key '{key}' does not exist.", level="warning")
+            return deleted
+        except Exception as e:
+            logger.error(f"Error deleting geo key '{key}': {e}")
+            return False
 
     async def get_distance(
         self, key: str, location1: str, location2: str, unit: str = "km"

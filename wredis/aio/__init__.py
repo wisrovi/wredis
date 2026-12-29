@@ -32,6 +32,8 @@ Available:
     - cache: Cache decorator
 """
 
+from __future__ import annotations
+
 from wredis._async_base import AsyncBaseManager as BaseManager
 from wredis.async_api.bitmap import AsyncRedisBitmapManager as RedisBitmapManager
 from wredis.async_api.geo import AsyncRedisGeoManager as RedisGeoManager

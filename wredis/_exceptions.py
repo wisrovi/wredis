@@ -1,5 +1,7 @@
 """Custom exceptions for WRedis."""
 
+from __future__ import annotations
+
 
 class WRedisError(Exception):
     """Base exception for all WRedis errors."""
