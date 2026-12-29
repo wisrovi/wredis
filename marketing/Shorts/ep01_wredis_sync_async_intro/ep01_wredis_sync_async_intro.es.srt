@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,788
+¿Sigues escribiendo clientes Redis crudos distintos para código síncrono y asyncio?
+
+2
+00:00:08,008 --> 00:00:16,734
+Arranca la serie WRedis: 13 managers síncronos y 12 asíncronos sobre redis>=5.0.0.
+
+3
+00:00:16,954 --> 00:00:29,947
+wredis.sync y wredis.async_api unifican pools, reintentos y errores en Python >=3.10.
+
+4
+00:00:30,167 --> 00:00:47,182
+pip install wredis  |  Ep. 2/40: RedisHashManager y objetos estructurados

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,697
+¿Filtrar elementos únicos en Python te obliga a traer listas enteras?
+
+2
+00:00:05,917 --> 00:00:13,151
+Tras los helpers de Ep. 6, hoy operamos conjuntos atómicos en Redis.
+
+3
+00:00:13,371 --> 00:00:19,451
+RedisSetManager y AsyncRedisSetManager gestionan conjuntos sin duplicados.
+
+4
+00:00:19,671 --> 00:00:33,081
+pip install wredis  |  Ep. 8/40: Rankings en tiempo real con Sorted Sets

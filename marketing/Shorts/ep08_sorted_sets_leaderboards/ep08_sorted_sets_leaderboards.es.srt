@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,793
+¿Ordenas miles de puntuaciones en RAM cada vez que muestras un top 10?
+
+2
+00:00:06,013 --> 00:00:12,041
+Cerramos Temporada 1 tras Sets (Ep. 7) con conjuntos ordenados por score.
+
+3
+00:00:12,261 --> 00:00:18,384
+RedisSortedSetManager mantiene rankings y colas de prioridad en Redis.
+
+4
+00:00:18,604 --> 00:00:35,299
+pip install wredis  |  Temporada 2 · Ep. 9/40: RedisBitmapManager para flags masivos

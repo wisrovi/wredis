@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,377
+¿Tu API recalcula consultas pesadas en cada petición repetida?
+
+2
+00:00:05,597 --> 00:00:11,295
+Más allá de clave-valor en Ep. 3, hoy cacheamos funciones con un decorador.
+
+3
+00:00:11,515 --> 00:00:19,963
+@cache(ttl=60) y @async_cache envuelven funciones con manejo de CacheError.
+
+4
+00:00:20,183 --> 00:00:32,932
+pip install wredis  |  Ep. 5/40: Observabilidad real con CacheMetrics

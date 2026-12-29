@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,751
+¿Sabes qué porcentaje de peticiones acierta realmente en tu caché Redis?
+
+2
+00:00:05,971 --> 00:00:12,883
+Con @cache activo (Ep. 4), hoy medimos hits, misses y errores en vivo.
+
+3
+00:00:13,103 --> 00:00:21,136
+CacheMetrics calcula hit_rate porcentual y expone contadores hits, misses y errors.
+
+4
+00:00:21,356 --> 00:00:33,465
+pip install wredis  |  Ep. 6/40: Helpers express publish, subscribe y enqueue
