@@ -1,0 +1,98 @@
+{
+  "repository": "wredis",
+  "version_pyproject": "0.9.5",
+  "version_readme_label": "v1.0.0 LTS",
+  "verified_at": "2026-12-29",
+  "evidences": [
+    {
+      "id": "EV-WR-001",
+      "claim": "wredis es open source bajo licencia MIT, compatible con Python >=3.10 y empaquetado con hatchling (pyproject.toml declara version 0.9.5; README.md etiqueta WRedis v1.0.0 LTS)",
+      "value": "0.9.5 (pyproject) / v1.0.0 LTS (README) | MIT | Python >=3.10",
+      "source": "pyproject.toml & README.md",
+      "location": "pyproject.toml#L1-L24, README.md#L15",
+      "type": "manifest_and_docs",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "EV-WR-002",
+      "claim": "Dependencias core mínimas: redis>=5.0.0 y loguru>=0.7.0; calidad configurada con mypy strict checks, ruff y coverage fail_under=95",
+      "value": "2 core deps (redis>=5.0.0, loguru>=0.7.0) | fail_under=95",
+      "source": "pyproject.toml",
+      "location": "pyproject.toml#L25-L98",
+      "type": "manifest",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "EV-WR-003",
+      "claim": "APIs síncronas unificadas en wredis.sync: BaseManager, RedisBitmapManager, RedisGeoManager, RedisHashManager, RedisHyperLogLogManager, RedisKeyValueManager, RedisPipelineManager, RedisPubSubManager, RedisQueueManager, RedisSetManager, RedisSortedSetManager, RedisStreamManager, RedisTransactionManager, CacheMetrics y cache",
+      "value": "13 Sync Managers + CacheMetrics + @cache",
+      "source": "wredis/sync/__init__.py",
+      "location": "wredis/sync/__init__.py#L36-L68",
+      "type": "source_code",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "EV-WR-004",
+      "claim": "APIs asíncronas nativas en wredis.async_api (AsyncRedisBitmapManager, AsyncRedisGeoManager, AsyncRedisHashManager, AsyncRedisHyperLogLogManager, AsyncRedisKeyValueManager, AsyncRedisPipelineManager, AsyncRedisPubSubManager, AsyncRedisQueueManager, AsyncRedisSetManager, AsyncRedisSortedSetManager, AsyncRedisStreamManager, AsyncRedisTransactionManager) y @async_cache",
+      "value": "12 Async Managers (real asyncio, zero threads)",
+      "source": "wredis/async_api/__init__.py & README.md",
+      "location": "wredis/async_api/__init__.py#L1-L31",
+      "type": "source_code",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "EV-WR-005",
+      "claim": "Alta disponibilidad incluida mediante SentinelRedisManager y ClusterRedisManager en wredis.ha",
+      "value": "SentinelRedisManager + ClusterRedisManager",
+      "source": "wredis/ha/__init__.py",
+      "location": "wredis/ha/__init__.py#L1-L11",
+      "type": "source_code",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "EV-WR-006",
+      "claim": "Decoradores @cache y @async_cache con métricas integradas CacheMetrics (hits, misses, errors, hit_rate) en wredis/decorators.py",
+      "value": "@cache + @async_cache + CacheMetrics",
+      "source": "wredis/decorators.py",
+      "location": "wredis/decorators.py#L1-L60",
+      "type": "source_code",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "EV-WR-007",
+      "claim": "Auditoría forense en Redis Streams (_forensic_audit_log) mediante record_forensic_entry() en wredis/forensic.py y ejemplo 18_ghost_table_audit",
+      "value": "record_forensic_entry -> _forensic_audit_log",
+      "source": "wredis/forensic.py & examples/18_ghost_table_audit",
+      "location": "wredis/forensic.py#L1-L50",
+      "type": "source_code",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "EV-WR-008",
+      "claim": "Helpers de alto nivel en wredis/__init__.py: publish(), subscribe(), enqueue(), xadd() además de los managers core",
+      "value": "publish / subscribe / enqueue / xadd",
+      "source": "wredis/__init__.py",
+      "location": "wredis/__init__.py#L31-L100",
+      "type": "source_code",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "EV-WR-009",
+      "claim": "Cobertura documentada en README.md: 95%+ test coverage, 800+ unit tests, 38 integration tests (Redis real), 19 stress tests, más suites de ejemplos sync/, async/, basic/ y docker-compose en examples/environment/",
+      "value": "95%+ coverage | 800+ unit | 38 integration | 19 stress",
+      "source": "README.md & examples/",
+      "location": "README.md#L33",
+      "type": "documentation_and_examples",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "EV-WR-010",
+      "claim": "Ejecución local de pytest en el entorno global sin dev extras falla en colección (tests/conftest.py: ModuleNotFoundError: No module named 'fakeredis'); requiere instalar extras [dev] (fakeredis, pytest-asyncio) o servidor Redis activo",
+      "value": "Global pytest requires fakeredis (dev extra)",
+      "source": "pytest",
+      "location": "tests/conftest.py#L3",
+      "type": "test_environment_note",
+      "status": "VERIFIED"
+    }
+  ]
+}
